@@ -7,7 +7,7 @@ import org.springframework.security.core.userdetails.UserDetails
 class CustomUserDetails(
     private val userEntity: UserEntity,
 ): UserDetails {
-    override fun getAuthorities(): Collection<out GrantedAuthority> {
+    override fun getAuthorities(): Collection<GrantedAuthority> {
         return listOf()
     }
 
