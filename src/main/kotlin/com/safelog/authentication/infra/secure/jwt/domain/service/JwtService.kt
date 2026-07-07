@@ -48,4 +48,37 @@ class JwtService(
 
         return token
     }
+
+    private fun extractClaims(token: String) =
+        Jwts.parser()
+            .verifyWith(secretKey)
+            .build()
+            .parseSignedClaims(token)
+            .payload
+
+    fun extractUsername(token: String): String {
+        return extractClaims(token).subject
+    }
+
+    fun extractRole(token: String): String {
+        return extractClaims(token)["role"] as String
+    }
+
+    fun extractExpiration(token: String): Date {
+        return extractClaims(token).expiration
+    }
+
+    fun isTokenExpired(token: String): Boolean {
+        return extractExpiration(token).before(Date())
+    }
+
+    fun isTokenValid(token: String): Boolean {
+        return try {
+            !isTokenExpired(token)
+        } catch (e: Exception) {
+            false
+        }
+    }
+
+
 }
